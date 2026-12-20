@@ -16,6 +16,14 @@ This stage locks down the non-negotiable boundary conditions of the problem befo
 
 .
 
+Most of the variables in Phase 1 were very easy to come to, well, except the max incline was a bit tricky. 
+I had originally chosen $15^\circ$ from a full guess. 
+To get a more accurate number, I decided to measure the floor on the steepest paths from SULB to gyte. 
+Thanks to Phyphox, an app created by RWTH Aachen University, 
+I was able to turn my phone's built-in 3-axis accelerometer into a digital inclinometer. 
+The app simply reads the direction of gravity relative to my phone's axes, 
+to directly measure campus sidewalks and ramps.
+
 .
 
 .
@@ -37,16 +45,33 @@ into what each motor axle must actually deliver:    required torque ($\tau_{\tex
 
 .
 
-Stage 3: Motor Evaluation & Comparison
-Here is where candidate hardware datasheets get tested against the demands from Stage B. 
-Using linear DC motor equations, 
-First one must check operating speed under load ($\omega_m$) to confirm the motor can actually hit your target ground speed 
-without bogging down—acting as a pass/fail filter. 
-
-For every motor that passes, you calculate its operating current ($I_m$) and electrical efficiency ($\eta = \frac{\tau_{\text{req}} \cdot \omega_m}{V_{\text{nom}} \cdot I_m}$), allowing you to rank candidates side by side based on how much useful mechanical motion they produce for the least electrical power and heat.
-
+Stage 3: Motor Speed Evaluation
 .
 
+Here is where candidate hardware datasheets get tested against the demands from Stage B
+.
+Using standard DC motor equations, 
+First, one must check operating speed under load ($\omega_m$) to confirm the motor can actually hit your target ground speed. motors that are unable to reach this speed will be eliminated.
+.
+
+($\omega_m$) refers to ($rad/s$)
+
+Stage 3.1: Motor Efficiency Comparison
+.
+
+
+For every motor that passes, you calculate its operating current ($I_m$) and electrical efficiency ($\eta = \frac{\tau_{\text{req}} \cdot \omega_m}{V_{\text{nom}} \cdot I_m}$), allowing you to rank candidates side by side based on efficiency.
+
+($I_m$) refers to the amount current that's required in order for a given motor to meet the torque demands of Stage 2 and ultimately reach the target values of stage 1
+.
+
+Maybe you're wondering "what the heck is electrical efficiency?" 
+
+
+Well hear this...
+mathematically its, $$\eta = \frac{P_{\text{mech}}}{P_{\text{elec}}} = \frac{\tau_{\text{req}} \cdot \omega_m}{V_{\text{nom}} \cdot I_m}$$
+In plain speak, this just refers to 
+how much mechanical power ($N$) can be exerted per unit of electrical power ($W$)
 .
 
 .
