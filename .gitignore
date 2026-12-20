@@ -1,0 +1,15 @@
+# MATLAB auto-save / backup files
+*.asv
+*.m~
+*.autosave
+*.bak
+
+# Compiled binaries and Simulink caches
+*.mex*
+*.slxc
+slprj/
+codegen/
+
+# OS junk
+Thumbs.db
+.DS_Store
