@@ -1,7 +1,7 @@
-
+I used the following methodology and workflow to mathematically determine the best possible motor and wheel options
 ```mermaid
 flowchart LR
-    A[Fixed Constants: 37 lb, 3°, 1–2.5 mph] --> B[Tractive Force]
-    B --> C[Wheel Torque & RPM]
-    C --> D[Motor Efficiency & Current]
+    A[Given Fixed Constants] --> B[Motor/Wheel Demands]
+    B --> C[Apply Motor Options]
+    C --> D[G/r ratio]
 ```
