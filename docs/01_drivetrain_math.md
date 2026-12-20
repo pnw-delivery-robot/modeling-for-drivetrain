@@ -14,12 +14,47 @@ This stage locks down the non-negotiable boundary conditions of the problem befo
 2. immutable environmental: gravitational acceleration ($g$), rolling resistance ($C_{rr}$), and the maximum continuous campus incline ($3^\circ$)
 3. Assumptions: 20 lbs rover weight ( a higher estimate to account for buffer )
 
+.
+
+.
+
+.
+
 Phase 2: Motor/Wheel Demands
 
 Using only the constants from Stage A, I can translate linear ground physics into 
 the exact rotational requirements of a given motor. 
-First, you calculate the total tractive force needed 
+First, you calculate the total force needed 
 to overcome gravity along the slope and rolling drag 
 ($F_{\text{total}} = F_{\text{gravity}} + F_{\text{rolling}}$). 
+
 Then, for a given wheel radius ($r$), you map that linear force and target speed 
 into what each motor axle must actually deliver:    required torque ($\tau_{\text{req}} = \frac{F_{\text{total}} \cdot r}{N_{\text{motors}}}$) and required rotational      speed ($\text{RPM}_{\text{req}}$).
+
+.
+
+.
+
+.
+
+Stage 3: Motor Evaluation & Comparison
+Here is where candidate hardware datasheets get tested against the demands from Stage B. 
+Using linear DC motor equations, 
+First one must check operating speed under load ($\omega_m$) to confirm the motor can actually hit your target ground speed 
+without bogging down—acting as a pass/fail filter. 
+
+For every motor that passes, you calculate its operating current ($I_m$) and electrical efficiency ($\eta = \frac{\tau_{\text{req}} \cdot \omega_m}{V_{\text{nom}} \cdot I_m}$), allowing you to rank candidates side by side based on how much useful mechanical motion they produce for the least electrical power and heat.
+
+.
+
+.
+
+.
+
+Stage 4: Discovery of the $G/r$ Ratio
+When you sweep different gear ratios ($G$) and wheel radii ($r$) within the same bare-motor family,
+a very interesting discovery emerges: 
+keeping the ratio $G/r$ constant keeps the *same* motor's internal operating point!
+
+Scaled pairs with the same $G/r$ yield virtually identical electrical efficiency, current draw, top speed, ground-level encoder resolution, and dynamic acceleration balance—effectively turning $G/r$ into a single tuning dial that separates electrical sizing from mechanical wheel packaging.
+
