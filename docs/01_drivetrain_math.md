@@ -1,3 +1,4 @@
+Instead of making 'darts to the wall' kind of guesses that leave us vulnerable to unexpected problems, I created a parametric model that allows us to assess a motors specs against the required specs to achieve mission targets.
 I used the following methodology and workflow to mathematically determine the best possible motor and wheel options. the model includes 4 phases
 ```mermaid
 flowchart LR
