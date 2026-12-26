@@ -72,7 +72,7 @@ Maybe you're wondering "what the heck is electrical efficiency?"
 Well hear this...
 mathematically its, $$\eta = \frac{P_{\text{mech}}}{P_{\text{elec}}} = \frac{\tau_{\text{req}} \cdot \omega_m}{V_{\text{nom}} \cdot I_m}$$
 In plain speak, this just refers to 
-how much mechanical power ($N$) can be exerted per unit of electrical power ($W$)
+how much mechanical power ($W$) can be exerted per unit of electrical power ($W$)
 .
 
 .

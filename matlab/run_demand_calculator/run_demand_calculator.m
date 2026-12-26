@@ -1,20 +1,22 @@
 %% Interactive Rover Target Demand Calculator
 % Calls calc_drivetrain_demands.m (scalable for future full-architecture sweeps)
 clear; clc;
+% The calculator lives in the folder beside this one, so MATLAB needs to be told where it is.
+addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'calc_drivetrain_demands'));
 
 fprintf('=== Rover Drivetrain Demand Calculator ===\n');
 fprintf('Press [Enter] at any prompt to use the [default] value.\n\n');
 
 params = struct();
-params.total_mass_lb      = prompt_default('Total rover mass (lb)',                 37);
-params.wheel_radius_in    = prompt_default('Wheel radius (in)',                      6.0);
-params.num_driven_wheels  = prompt_default('Number of driven wheels',                4);
+params.total_mass_lb      = prompt_default('Total rover mass, loaded (lb)',         55);
+params.wheel_radius_in    = prompt_default('Wheel radius (in)',                      3.94);
+params.num_driven_wheels  = prompt_default('Number of driven wheels',                2);
 params.incline_deg        = prompt_default('Continuous incline angle (deg)',         3.0);
 params.rolling_resistance = prompt_default('Rolling resistance Crr (0.02 sidewalk)', 0.02);
 params.target_accel_mps2  = prompt_default('Target acceleration reserve (m/s^2)',    0.20);
 params.safety_factor      = prompt_default('Load safety factor (1.0 - 1.5)',         1.0);
 params.target_wheel_rpm   = prompt_default('Target wheel speed (RPM)',               70);
-params.gear_ratio         = prompt_default('Gearbox ratio (e.g., 100 for 100:1)',    100);
+params.gear_ratio         = prompt_default('Gearbox ratio (e.g., 71.2 for 71.2:1)',  71.2);
 params.gearbox_eff        = prompt_default('Gearbox efficiency (0.70 - 0.90)',       0.80);
 
 % Optional override: leave at 0 to compute wheel torque from incline/mass physics
@@ -49,10 +51,13 @@ fprintf('================================================\n');
 
 % --- Local helper for clean default prompts ---
 function val = prompt_default(label, default_val)
-str = input(sprintf('%s [%.2g]: ', label, default_val), 's');
+str = input(sprintf('%s [%g]: ', label, default_val), 's');
 if isempty(strtrim(str))
     val = default_val;
 else
     val = str2double(str);
+    if isnan(val)
+        error('"%s" is not a number. Type digits only, for example 55.', strtrim(str));
+    end
 end
-end
+end
